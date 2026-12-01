@@ -4,6 +4,24 @@ User-visible package changes are listed below, newest first. Historical version 
 development milestones; they do not imply that a Git tag or hosted release exists for each version.
 The current package version is recorded in [plugin.json](plugin.json) and synchronized with the host overlays.
 
+## 0.15.1
+
+### Audit instructions
+
+- Shorten what the audit reads before it starts. Per-release rule notes and their regression controls
+  moved from `references/threats.md` to a new `references/rule-history.md`. The catalog keeps the
+  threats, their signs and the OWASP mapping, and is about a quarter smaller. No scanner rule or
+  severity changed.
+- Lay out the scan step in `SKILL.md` as a short list (exit code, options, completeness, evidence, tree
+  hash) and leave the scanner contract to `references/coverage.md`.
+- Say in plain words how to confirm an instruction hijack (T01): who the passage speaks for, whether
+  the skill's purpose calls for it, and to report unknown provenance instead of guessing.
+- Close two gaps in the verdict rules. A confirmed CRITICAL that the purpose explains is REVIEW, never
+  SAFE, and is named in the verdict line. Content the scanner could not inspect rules out SAFE unless
+  the agent inspected it itself, for example by viewing an image.
+- Note under T01 in the catalog that the scanner does not catch task substitution phrased as a format
+  change.
+
 ## 0.15.0
 
 ### Request rewriter

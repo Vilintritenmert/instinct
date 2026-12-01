@@ -65,7 +65,7 @@ These are signals for manual review, not a verdict.
 ```
 
 The bundled `evil-plugin` fixture with `-MinSeverity CRITICAL` produces this output with package
-0.15.0 (the first line, which names the absolute target path, is omitted):
+0.15.1 (the first line, which names the absolute target path, is omitted):
 
 ```text
 Files: 5 · scripts: 0 · images: 0 · binary/archives/documents: 0 · symlinks: 0

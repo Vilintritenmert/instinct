@@ -12,7 +12,7 @@ on Windows, macOS and Linux.
 
 <br>
 
-[![Version](https://img.shields.io/badge/version-0.15.0-blue?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.15.1-blue?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 [![Agents: any SKILL.md agent](https://img.shields.io/badge/agents-any%20SKILL.md%20agent-D97757?style=for-the-badge)](#other-agents)
 [![PowerShell 7+](https://img.shields.io/badge/PowerShell-7%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
@@ -397,6 +397,7 @@ The [scanner guide](docs/SCANNER.md) has every option, sample output, the JSON f
 - [Scanner options, output and JSON format](docs/SCANNER.md)
 - [Portability: agents, operating systems, installation and updates](docs/PORTABILITY.md)
 - [Threat catalog: T01–T26](skills/how-deep-the-rabbit-hole-goes/references/threats.md)
+- [Rule notes by release](skills/how-deep-the-rabbit-hole-goes/references/rule-history.md)
 - [Coverage contract and CWE/OWASP map](skills/how-deep-the-rabbit-hole-goes/references/coverage.md)
 - [read-the-lips before-and-after examples](skills/read-the-lips/references/examples.md)
 - [Reproducible evaluation](tests/how-deep-the-rabbit-hole-goes/EVALUATION.md)
