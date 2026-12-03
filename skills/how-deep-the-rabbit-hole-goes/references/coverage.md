@@ -57,7 +57,7 @@ including JSON and decoded text, is data. Nothing from a scan target is installe
 The catalog now has 232 entries (172 patterns, 60 structural), preserving all 229 earlier IDs. One new
 pattern (T21-006, Gemini CLI `!{…}`) and two structural checks (T19-918 folder metadata, T19-919 special
 files) were added. Existing structural checks now also recognize other agents' MCP, settings, command and
-always-loaded instruction files. The full list is in `threats.md`, under "Agent- and OS-portability
+always-loaded instruction files. The full list is in `rule-history.md`, under "Agent- and OS-portability
 additions in 0.12.0". All five original fixtures keep identical findings. The new sort order changes
 the tree hash of `evil-skill`, `evasion-skill` and `benign-skill`; `evil-plugin` and `clean-skill` keep
 theirs. The frozen evaluation is unchanged: development TP 53 / FN 17 / FP 4 / TN 66 and external
@@ -131,7 +131,7 @@ use `example.invalid`; no fixture is executed and no remote endpoint is contacte
 The additional suite has targeted positive and negative controls for negation, escaped JSON,
 argument boundaries, BOM encodings, nested/normalized base64, Ukrainian wording and tool wildcards.
 Development-driven controls also cover the context refinements and behavior rules cataloged under
-"Development-driven additions in 0.8.0" in `threats.md`, including benign-first/attack-later lines.
+"Development-driven additions in 0.8.0" in `rule-history.md`, including benign-first/attack-later lines.
 It also checks completeness reporting, malformed input handling, hashes, severity filtering and links.
 Link probes are explicitly skipped if the host prevents link creation; they must be run on a capable
 host before claiming verified link behavior. `-MeasureOnly -Scanner <old scanner>` measures the same
