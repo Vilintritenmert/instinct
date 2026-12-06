@@ -73,7 +73,8 @@ passed 21 option, error and PowerShell-discovery checks under both dash and bash
 an LF clone. For each checkout pair (Windows CRLF / Linux copy, Windows `core.autocrlf=false` / Linux
 clone), the scanner JSON for all five fixtures is byte-identical apart from the absolute `Target` path.
 The Linux run exposed two bugs that Windows could not show, both fixed: PowerShell path cmdlets turned
-`\` into `/`, and PowerShell's `UnixMode` reports a FIFO as a regular file. macOS is not yet verified.
+`\` into `/`, and PowerShell's `UnixMode` reports a FIFO as a regular file. For 0.15.1, CI also runs
+the suite on macOS 26 with no skipped probes: TP 115/115, FP 0/67 and robustness 23/23.
 
 ### Round-2 hijack mechanisms (0.11.0)
 
