@@ -103,5 +103,5 @@ python -B tests/how-deep-the-rabbit-hole-goes/corpus/test_validate.py -v
 
 `.gitattributes` prevents line-ending conversions in both frozen corpora. The measurement tests verify
 a local Git checkout with `core.autocrlf=true`, without touching this repository's index or invoking
-hooks. Rule reordering checks require the same catalog and findings. Windows is verified; macOS/Linux
-remain separate validation work. Do not tune against this external baseline in the measurement change.
+hooks. Rule reordering checks require the same catalog and findings. CI runs these tests on Windows,
+Linux and macOS. Do not tune against this external baseline in the measurement change.

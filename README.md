@@ -255,8 +255,8 @@ More cases, including code, data, image prompts and a request that is already cl
 | Python 3.10+ | The installer | Standard library only. If `python` is not Python 3, use `py -3` on Windows or `python3` on macOS/Linux. |
 | Git | Cloning this repository | |
 
-Checks pass on Windows 11 and Ubuntu 24.04. macOS is configured in CI but not yet verified; see the
-[verification status](docs/PORTABILITY.md#verification-status).
+Checks pass on Windows, Linux and macOS; native skill discovery inside each agent is not yet
+verified. See the [verification status](docs/PORTABILITY.md#verification-status).
 
 ### Copy the skills into a project
 

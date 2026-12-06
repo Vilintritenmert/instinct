@@ -13,9 +13,9 @@ and [security policy](SECURITY.md) before proposing a change.
   standard library.
 - The relevant host, such as Codex or Claude Code, for manual discovery and integration checks.
 
-Run commands below from the repository root. Windows and Linux are verified so far; macOS is not.
-The CI matrix targets all three operating systems; its configuration alone is not evidence of a
-passing run or native agent integration.
+Run commands below from the repository root. CI runs these checks on Windows, Linux and macOS for
+every push and pull request. A passing run covers the checks, not native discovery inside an agent,
+which still needs a manual check in that host.
 Include your PowerShell, Python and operating-system versions when reporting results. To check the
 Unix-only probes from Windows, run the suite in WSL with PowerShell for Linux, on the Linux file system
 (not `/mnt/c`).

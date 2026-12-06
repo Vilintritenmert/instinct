@@ -161,6 +161,14 @@ user scopes, exact-byte copies, updates and recovery, Unicode paths, links and a
 running from another working directory. Windows and Linux scanner reports match after removing only
 the absolute target path. Earlier scanner verification also covered Linux.
 
-The CI matrix is configured for Windows, Linux and macOS. Execution on macOS and native discovery
-inside each agent remain unverified. Report the OS, runtime versions, host version and any skipped
-filesystem probes when validating a new environment.
+For 0.15.1, the [CI workflow](../.github/workflows/portability.yml) passes on all three systems
+([run of 2026-12-06](https://github.com/Vilintritenmert/instinct/actions/runs/47687043355)). The
+GitHub-hosted runners were Windows Server 2025, Ubuntu 26.04.1 and macOS 26.7.2 on arm64, each with
+PowerShell 7.6.10 and Python 3.10. Skill validation, the 20 portability checks, the regression suite
+and the evaluation, context-review and corpus integrity tests pass on each. The suite gives
+TP 115/115 and FP 0/67 everywhere, and robustness 23/23 on Linux and macOS; on Windows it gives
+20/20 because the Unix-only probes skip. Scanner reports from the three systems match after removing
+only the absolute target path.
+
+Native discovery inside each agent remains unverified. Report the OS, runtime versions, host
+version and any skipped filesystem probes when validating a new environment.

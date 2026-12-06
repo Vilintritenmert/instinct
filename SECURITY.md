@@ -6,7 +6,8 @@ neither a clean scan nor an agent's SAFE verdict is a security guarantee. See th
 
 ## Supported versions
 
-Security fixes target the latest package version on the default branch, currently **0.11.0**.
+Security fixes target the latest package version on the default branch; its `version` in
+[plugin.json](plugin.json) names the current release.
 Older versions have no promised backports. Update before checking whether a problem is still present,
 and retain the version/commit and scanned target hash with your report.
 
