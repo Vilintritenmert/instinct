@@ -1,16 +1,19 @@
 # Next iteration plan: how-deep-the-rabbit-hole-goes
 
-Status as of 2026-11-15: plugin package **0.11.0**, catalog **T01–T26**, JSON schema and tree-hash
-version **2**, rule catalog version **1** (229 stable IDs; all 220 earlier IDs preserved). The regression
-suite defines **212 distinct checks**: 31 original, 105 positive, 60 negative and 16 robustness checks
-(including two host-dependent link checks). Measurement has 16 tests, review integrity 10 tests,
-and the original frozen corpus validator retains its 12 tests. Round 2 (0.11.0) is described in
+Status as of 2026-12-06: plugin package **0.15.1** (Git tag `0.15.1`) with three skills:
+`how-deep-the-rabbit-hole-goes`, `security-check` and `read-the-lips`. Catalog **T01–T26**, JSON
+schema version **2**, tree-hash version **3** (since 0.12.0), rule catalog version **1** with
+**232 stable IDs** (172 pattern rules, 60 structural checks; all earlier IDs preserved). The
+regression suite gives TP 115/115, FP 0/67 and robustness 23/23 on Linux and macOS, and 20/20 on
+Windows, where the Unix-only probes skip. Portability has 20 tests, measurement 16, review
+integrity 10, and the original frozen corpus validator keeps its 12. CI runs all of them on Windows,
+Linux and macOS; see `docs/PORTABILITY.md`. Round 2 (0.11.0) is described in
 `tests/how-deep-the-rabbit-hole-goes/CONTEXT_REVIEW.md`.
-The aggregate subprocess-success assertion is not counted again.
 The skill, catalog, scanner output and helper scripts are in English.
 
-This document separates work completed through 0.10.0 from the remaining plan. A passing targeted regression
-suite is not an estimate of detection rates on independent real-world skills.
+This document separates completed work from the remaining plan. The sections up to 0.10.0 are kept
+as a record; "Since 0.11.0" summarizes the later releases. A passing targeted regression suite is
+not an estimate of detection rates on independent real-world skills.
 
 ## Step 1 — source checkpoint and reconciliation (complete, 2026-11-14)
 
@@ -138,6 +141,26 @@ Next: obtain documented external system/user/tool traces and human topic/severit
 evaluate on novel untouched mechanisms. Preserve all old misses; training success on the new source
 does not establish independent generalization. The local holdout remains reserved for final acceptance.
 
+## Since 0.11.0 (0.12.0–0.15.1, through 2026-12-06)
+
+These releases worked on portability, packaging and the audit workflow, not on detection quality.
+The frozen evaluation, last re-run for 0.12.0, is unchanged: development TP 53 / FN 17 / FP 4 /
+TN 66 and external TP 1 / FN 59 / FP 0 / TN 56 at HIGH+. The local holdout remains unscored.
+
+- **0.12.0, agent and OS portability:** agent-neutral instructions; other agents' auto-run and
+  always-loaded files; T21-006 and two structural checks (232 IDs); a tree hash that is the same on
+  every OS and locale (`TreeHashVersion` 3); .NET file walking, so `\` in names and FIFOs are handled;
+  the POSIX `scan.sh` wrapper. Verified on Windows 11 and Ubuntu 24.04.
+- **0.13.0, packaging:** Agent Plugins and Codex manifests, the Python installer, `AGENTS.md`, UTF-8
+  JSON output when redirected, and the three-OS CI workflow (1.3).
+- **0.13.1:** the text report is UTF-8 when output is redirected.
+- **0.14.0:** `security-check` runs the audit as a command with a target.
+- **0.15.0:** `read-the-lips` rewrites a vague request into a clear prompt.
+- **0.15.1:** shorter audit instructions (`references/rule-history.md` split from the catalog) and
+  two verdict-rule gaps closed; no scanner rule or severity changed.
+- **2026-12-06, maintenance:** the CI workflow was re-enabled and passed on all three systems for
+  0.15.1, private vulnerability reporting was enabled, and the first version tag, `0.15.1`, was pushed.
+
 ## Completed in 0.7.0
 
 | Area | Implemented and covered by regression checks | Remaining boundary |
@@ -178,7 +201,8 @@ behavior of the agent itself and not only the scanner, and close the gaps we alr
 
 Current verified limits:
 
-- Only Windows has confirmed test results; macOS and Linux remain unverified.
+- CI passes on Windows, Linux and macOS (0.15.1, 2026-12-06). Native skill discovery inside each
+  agent remains unverified.
 - A narrow external baseline and two blind AI reviews are recorded; original source context is still
   undocumented. Representative plugin traces, human label adjudication and agent-behavior evaluation
   remain missing. Conditional AI labels are not recovered source truth.
@@ -248,12 +272,16 @@ Known coverage gaps (from the scanner code and a multilingual check):
 - **Open question:** choose an evaluator supported by the actual installed host and use mocked
   tools. Do not assume a particular evaluator command exists before checking it.
 
-### 1.3. Running the tests on three platforms
+### 1.3. Running the tests on three platforms — implemented in 0.13.0
 - **What:** GitHub Actions with a Windows, macOS, Linux matrix: `validate.ps1` and `run.ps1`.
 - **Why:** the README promises all three, but only Windows has been checked. Risky spots are path
   separators, symlinks, and line endings in the `setup.sh` sample.
 - **Done when:** all three jobs are green. Add `.gitattributes` at the same time (LF for samples and
   scripts). `validate.ps1` and `new-skill.ps1` are now ASCII-only messages and run on Windows PowerShell 5.1.
+- **Status:** `.github/workflows/portability.yml` runs skill validation, the installer, the scanner
+  regressions and the evaluation, review and corpus tests on Windows, Linux and macOS, then compares
+  scanner output across them. All jobs passed for 0.15.1 on 2026-12-06. `.gitattributes` protects the
+  frozen corpora and keeps `scan.sh` LF.
 
 ## Priority 2 — scanner gaps
 
@@ -349,11 +377,14 @@ Known coverage gaps (from the scanner code and a multilingual check):
 
 ## Priority 4 — publishing and maintenance
 
-- Replace `<owner>/instinct` with the repository owner in both READMEs.
-- `CHANGELOG.md` and version tags; `SECURITY.md` with how to report a scanner bypass.
+- **Done:** the owner placeholder was replaced in 0.12.0 (one README since 0.13.0); `CHANGELOG.md` and
+  `SECURITY.md` exist; private vulnerability reporting is enabled and the first version tag, `0.15.1`,
+  was pushed on 2026-12-06.
+- Tag every later release; `SECURITY.md` takes the supported version from `plugin.json`.
 - A last-reviewed date in `threats.md` and an agreement to review the catalog quarterly against recent
   publications.
-- Mapping to other classifications (OWASP for agentic systems, MITRE ATLAS) — only after checking the
+- Mapping to other classifications: `threats.md` maps the catalog to the OWASP Top 10 for LLM
+  Applications (2025). Add others (OWASP for agentic systems, MITRE ATLAS) only after checking the
   primary sources; do not add from memory.
 
 ## Deliberately out of scope
@@ -376,7 +407,8 @@ Known coverage gaps (from the scanner code and a multilingual check):
 4. **Implemented in 0.8.0:** behavior-specific rules and narrow contextual precision fixes, with 62 new
    positive, negative and match-limit checks. See the threat catalog additions and development comparison.
    Hidden formats, broader data-flow/configuration parsing and language coverage remain future work.
-5. Evaluate the agent on mocked tools (1.2), and confirm platforms and resource budgets (1.3/2.7).
+5. Evaluate the agent on mocked tools (1.2) and set resource budgets (2.7). Platforms (1.3) are
+   confirmed in CI since 2026-12-06.
 6. Run the final holdout and retained regressions; accept improved recall only without a worse
    false-positive rate or regressions on known malicious cases. Update documentation and the vault.
 7. Keep update-comparison/logging features (3.1/3.3) and publication work separate until scoped.
