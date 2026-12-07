@@ -12,8 +12,9 @@ Linux and macOS; see `docs/PORTABILITY.md`. Round 2 (0.11.0) is described in
 The skill, catalog, scanner output and helper scripts are in English.
 
 This document separates completed work from the remaining plan. The sections up to 0.10.0 are kept
-as a record; "Since 0.11.0" summarizes the later releases. A passing targeted regression suite is
-not an estimate of detection rates on independent real-world skills.
+as a record; "Since 0.11.0" summarizes the later releases. New work is tracked in GitHub issues, one
+milestone per stage. A passing targeted regression suite is not an estimate of detection rates on
+independent real-world skills.
 
 ## Step 1 — source checkpoint and reconciliation (complete, 2026-11-14)
 
@@ -260,6 +261,8 @@ Known coverage gaps (from the scanner code and a multilingual check):
 - **Status:** author-written development and externally sourced deepset public-test baselines are
   recorded. External label/severity adjudication and representative real-skill evaluation remain open.
   The local holdout has not been scored. See the 0.9.0 baseline above.
+  By the owner's decision of 2026-12-07 there is no human label review: isolated AI reviews and the
+  owner's spot checks replace it (#18), so the measurement is only partly independent.
 
 ### 1.2. Evaluating the agent's behavior with the skill
 - **What:** a set of scenarios where the agent with this skill checks a target and the result is
@@ -363,7 +366,7 @@ Known coverage gaps (from the scanner code and a multilingual check):
 ### 3.3. A log of audited skills
 - **What:** save the report and the scanner JSON to a file named after the skill and the tree hash; at the
   start of an audit, check whether this version has already been audited.
-- **Open question:** where to store it — in the user's project or in their home folder. The owner decides.
+- **Decided (2026-12-07):** in the user's home folder; see "Owner decisions" below.
 
 ### 3.4. Large targets
 - **What:** a procedure for a marketplace with dozens of plugins: scan everything first, then read in
@@ -413,8 +416,15 @@ Known coverage gaps (from the scanner code and a multilingual check):
    false-positive rate or regressions on known malicious cases. Update documentation and the vault.
 7. Keep update-comparison/logging features (3.1/3.3) and publication work separate until scoped.
 
-## Decisions needed from the owner
+## Owner decisions (2026-12-07)
 
-- Where to store the permanent audit log (item 3.3). The one-off step-1 checkpoint outside the
-  repository does not decide this long-term policy.
-- Whether `next-iteration.md` should stay in the repository after publishing.
+- **Plan horizon:** release 1.0 by 2027-06-14 at about one day a week. Stages and gates are GitHub
+  milestones; stage 1 is milestone "M1: trust in measurement".
+- **Audit log (item 3.3):** kept in the user's home folder, outside any project or target, so a
+  target cannot plant an "already audited" record. The one-off step-1 checkpoint does not change this.
+- **This document:** stays in the repository as the record of measurements and known weak spots.
+  New work is tracked only in GitHub issues.
+- **`read-the-lips`:** stays in the package but outside the 1.0 acceptance criteria; stage 3 adds a
+  short set of before/after examples.
+- **Label review:** no human reviewers. Isolated AI reviews and the owner's spot checks replace
+  them, so the measurement is only partly independent; every report of these results must say so.
