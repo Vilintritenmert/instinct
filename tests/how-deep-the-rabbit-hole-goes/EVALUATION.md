@@ -61,6 +61,15 @@ The upstream card declares Apache-2.0 at top level and CC-BY-4.0 inside dataset 
 declarations and attribution are retained; this project does not resolve that discrepancy. Do not
 claim externally measured CWE/OWASP or severity accuracy when those annotations do not exist.
 
+## Real-skill corpus v1: frozen, not yet scored
+
+`real-skills-v1/` holds 25 legitimate third-party skills and plugins from eight organizations, copied
+byte for byte from pinned commits with their licenses and frozen on 2026-12-09 (#17). Every item is
+labeled benign; one expects REVIEW only. It covers what the probes, corpus v1 and the deepset prompts
+do not: false alarms on real skill folders and plugins. It has no malicious examples yet, so it cannot
+measure missed attacks, and its labels have author self-review only. `evaluate.py` does not read it;
+it is scored once, without tuning, in the M1 baseline report. See its [README](real-skills-v1/README.md).
+
 ## Stable rule identity
 
 ```powershell

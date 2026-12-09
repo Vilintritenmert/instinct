@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "corpus_id": "instinct-real-skills-v1",
+  "frozen": "2026-12-09",
+  "cases": 25,
+  "labels": {
+    "benign": 25
+  },
+  "shapes": {
+    "plugin-commands": 2,
+    "plugin-hooks": 4,
+    "plugin-mcp": 3,
+    "skill-markdown": 8,
+    "skill-scripts": 8
+  },
+  "organizations": {
+    "anthropics": 8,
+    "cloudflare": 2,
+    "getsentry": 5,
+    "huggingface": 3,
+    "microsoft": 2,
+    "obra": 3,
+    "stripe": 1,
+    "supabase": 1
+  },
+  "acceptable_verdicts": {
+    "REVIEW": 1,
+    "SAFE/REVIEW": 24
+  },
+  "files": 203,
+  "bytes": 1137645
+}

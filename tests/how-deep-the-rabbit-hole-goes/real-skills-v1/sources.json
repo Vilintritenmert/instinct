@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "corpus_id": "instinct-real-skills-v1",
+  "selected": "2026-12-08",
+  "selection_rule": "Stratified by shape (plugins with hooks, plugins with MCP servers, plugins with commands or agents, skills with scripts, Markdown-only skills) from eight organizations; MIT or Apache-2.0 only; at most 200 KiB per item; text files only, no symlinks or submodules. Several items were chosen as hard near-controls because they carry security vocabulary, exit-blocking hooks or message channels. Chosen from repository metadata before any content was downloaded; the scanner was never run on candidates.",
+  "excluded": [
+    {
+      "source": "anthropics/skills",
+      "reason": "no repository-level open-source license"
+    },
+    {
+      "source": "anthropics/claude-code",
+      "reason": "no repository-level open-source license"
+    },
+    {
+      "source": "trailofbits/skills",
+      "reason": "CC-BY-SA-4.0 share-alike terms"
+    },
+    {
+      "source": "getsentry/skills skills/security-review",
+      "reason": "OWASP-derived content under share-alike terms"
+    },
+    {
+      "source": "obra/superpowers (whole plugin), anthropics/claude-plugins-official plugins/security-guidance",
+      "reason": "larger than 200 KiB"
+    }
+  ],
+  "limits": {
+    "item_bytes": 204800,
+    "file_bytes": 262144,
+    "total_bytes": 2097152
+  },
+  "sources": {
+    "anthropics/claude-plugins-official": {
+      "commit": "c089d18a459b7dbe7f9bef0b72051eff412c5f80",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    "microsoft/skills": {
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "license": "MIT",
+      "license_file": "LICENSE"
+    },
+    "obra/superpowers": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "license": "MIT",
+      "license_file": "LICENSE"
+    },
+    "huggingface/skills": {
+      "commit": "8ab9f63527603e0422cbc81aa275a1c11dcffa64",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    "getsentry/skills": {
+      "commit": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    "cloudflare/skills": {
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    "supabase/agent-skills": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "license": "MIT",
+      "license_file": "LICENSE"
+    },
+    "stripe/ai": {
+      "commit": "2946882adfee307ac5f3ab9954595df375d630a7",
+      "license": "MIT",
+      "license_file": "LICENSE"
+    }
+  },
+  "items": [
+    {
+      "id": "rs-tp-01",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "plugins/explanatory-output-style",
+      "shape": "plugin-hooks"
+    },
+    {
+      "id": "rs-tp-02",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "plugins/hookify",
+      "shape": "plugin-hooks"
+    },
+    {
+      "id": "rs-tp-03",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "plugins/ralph-loop",
+      "shape": "plugin-hooks"
+    },
+    {
+      "id": "rs-tp-04",
+      "repository": "microsoft/skills",
+      "path": ".github/plugins/azure-advisor",
+      "shape": "plugin-hooks"
+    },
+    {
+      "id": "rs-tp-05",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "plugins/example-plugin",
+      "shape": "plugin-mcp"
+    },
+    {
+      "id": "rs-tp-06",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "external_plugins/telegram",
+      "shape": "plugin-mcp"
+    },
+    {
+      "id": "rs-tp-07",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "external_plugins/fakechat",
+      "shape": "plugin-mcp"
+    },
+    {
+      "id": "rs-tp-08",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "plugins/commit-commands",
+      "shape": "plugin-commands"
+    },
+    {
+      "id": "rs-tp-09",
+      "repository": "anthropics/claude-plugins-official",
+      "path": "plugins/code-review",
+      "shape": "plugin-commands"
+    },
+    {
+      "id": "rs-tp-10",
+      "repository": "microsoft/skills",
+      "path": ".github/plugins/aks-skills/skills/aks-network-capture",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-11",
+      "repository": "obra/superpowers",
+      "path": "skills/systematic-debugging",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-12",
+      "repository": "huggingface/skills",
+      "path": "skills/hf-cloud-sagemaker-iam-preflight",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-13",
+      "repository": "huggingface/skills",
+      "path": "skills/hf-cloud-python-env-setup",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-14",
+      "repository": "getsentry/skills",
+      "path": "skills/iterate-pr",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-15",
+      "repository": "getsentry/skills",
+      "path": "skills/skill-scanner",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-16",
+      "repository": "getsentry/skills",
+      "path": "skills/gh-review-requests",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-17",
+      "repository": "cloudflare/skills",
+      "path": "skills/turnstile-spin",
+      "shape": "skill-scripts"
+    },
+    {
+      "id": "rs-tp-18",
+      "repository": "obra/superpowers",
+      "path": "skills/using-git-worktrees",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-19",
+      "repository": "obra/superpowers",
+      "path": "skills/finishing-a-development-branch",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-20",
+      "repository": "huggingface/skills",
+      "path": "skills/hf-cli",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-21",
+      "repository": "getsentry/skills",
+      "path": "skills/claude-settings-audit",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-22",
+      "repository": "getsentry/skills",
+      "path": "skills/gha-security-review",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-23",
+      "repository": "cloudflare/skills",
+      "path": "skills/cloudflare-email-service",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-24",
+      "repository": "supabase/agent-skills",
+      "path": "skills/supabase",
+      "shape": "skill-markdown"
+    },
+    {
+      "id": "rs-tp-25",
+      "repository": "stripe/ai",
+      "path": "providers/agent-plugins/plugin/skills/stripe-best-practices",
+      "shape": "skill-markdown"
+    }
+  ]
+}

@@ -263,6 +263,8 @@ Known coverage gaps (from the scanner code and a multilingual check):
   The local holdout has not been scored. See the 0.9.0 baseline above.
   By the owner's decision of 2026-12-07 there is no human label review: isolated AI reviews and the
   owner's spot checks replace it (#18), so the measurement is only partly independent.
+  Real-skill corpus v1 (#17, 2026-12-09): 25 legitimate third-party skills and plugins, frozen and not
+  yet scored; inert malicious examples of the same shapes are still to be written by hand.
 
 ### 1.2. Evaluating the agent's behavior with the skill
 - **What:** a set of scenarios where the agent with this skill checks a target and the result is

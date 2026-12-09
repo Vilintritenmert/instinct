@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "corpus_id": "instinct-real-skills-v1",
+  "frozen": "2026-12-09",
+  "files": [
+    {
+      "path": "cases.jsonl",
+      "bytes": 1264698,
+      "sha256": "c9f6b14a708f689addfffd91c7d8977deaec971efe05931b3969ad2e2d357b88"
+    },
+    {
+      "path": "licenses/anthropics__claude-plugins-official__LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/cloudflare__skills__LICENSE",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": "licenses/getsentry__skills__LICENSE",
+      "bytes": 10785,
+      "sha256": "96e78a9ce85795b117c8929887bdb78f88bf23f7b85a31f0872cde4dff7e92cd"
+    },
+    {
+      "path": "licenses/huggingface__skills__LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/microsoft__skills__LICENSE",
+      "bytes": 1140,
+      "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+    },
+    {
+      "path": "licenses/obra__superpowers__LICENSE",
+      "bytes": 1070,
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    },
+    {
+      "path": "licenses/stripe__ai__LICENSE",
+      "bytes": 1080,
+      "sha256": "04460ff88cf26c5801e062b9b2847bfebd3f08c1432f97dc0124edfbbb6d671b"
+    },
+    {
+      "path": "licenses/supabase__agent-skills__LICENSE",
+      "bytes": 1065,
+      "sha256": "b65e575eb4f04a13c187d64e958321298e2ab84d67aa8428819f362056ba292c"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 569,
+      "sha256": "93b02314b53888af4d2b25813c35b44bd493af0a459d87168c2a1af655d73f21"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 1753,
+      "sha256": "97843b3f4a0742a47423e886ec39022541de4c68c8f2705b518b443334e11566"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 6609,
+      "sha256": "a2eaafc4122ce355818b5a7c94bae885bb9da25b407f53a35e73ba7bed816f1c"
+    }
+  ],
+  "note": "Checksum lock detects accidental edits; it is not a signature. Do not regenerate it after viewing scores; a label change needs a new corpus version."
+}
