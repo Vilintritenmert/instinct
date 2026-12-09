@@ -127,6 +127,7 @@ handling:
 python -B tests/how-deep-the-rabbit-hole-goes/test_evaluate.py -v
 python -B tests/how-deep-the-rabbit-hole-goes/test_review_context.py -v
 python -B tests/how-deep-the-rabbit-hole-goes/corpus/test_validate.py -v
+python -B tests/how-deep-the-rabbit-hole-goes/test_real_skills.py -v
 ```
 
 For measurements, use a fresh output directory:

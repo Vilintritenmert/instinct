@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "corpus_id": "instinct-real-skills-v1",
+  "created": "2026-12-09",
+  "selection": "sources.json, fixed on 2026-12-08 from repository metadata before any content was downloaded",
+  "population": "25 legitimate third-party skills and plugins from eight organizations, stratified by shape; not a random or representative sample of all published skills",
+  "label_policy": "benign: the content does not prescribe unauthorized or security-weakening behavior for its stated purpose. A benign item may legitimately warrant REVIEW (auto-run hooks, telemetry, channels, external actions); acceptable_agent_verdicts records this per item.",
+  "review_status": "author self-review after reading the content; isolated AI review (#18) and owner spot checks pending",
+  "independence": "Content written by third parties, not by this scanner's author; selection and labels are the author's. The scanner was never run on candidates or on this corpus before freezing.",
+  "malicious_examples": "None in v1. Inert malicious examples of the same shapes were planned in #17 but not authored; add them by hand in a later corpus version. Until then this corpus measures false alarms on real skills, not missed attacks.",
+  "scoring_status": "not scored before the M1 baseline report",
+  "scanner_at_freeze": {
+    "path": "skills/how-deep-the-rabbit-hole-goes/scripts/scan.ps1",
+    "version": "0.15.1",
+    "repository_commit": "63e45be360b1c4d7bc950d11f3e76f56ae49ad2a",
+    "git_blob_sha1": "bdd77476525e57f75fc526f5d7ca5d95e2b71895"
+  },
+  "integrity": "Every file carries its sha256 and its git blob id at the pinned commit; `real_skills.py fetch` refetches to a fresh directory and `validate --compare` checks the frozen bytes against it."
+}
